@@ -75,6 +75,14 @@ http-client.env.json
 http-client.private.env.json
 
 # =========================
+# SQLite
+# =========================
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+
+# =========================
 # Docker
 # =========================
 .dockerignore.local
