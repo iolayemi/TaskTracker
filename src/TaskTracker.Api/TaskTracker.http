@@ -1,0 +1,102 @@
+@host = http://localhost:5080
+@contentType = application/json
+
+### Health
+GET {{host}}/health
+
+### Swagger UI
+GET {{host}}/swagger
+
+### --- Happy paths ---
+
+### Create
+# @name create
+POST {{host}}/tasks
+Content-Type: {{contentType}}
+
+{
+  "title": "Ship the release",
+  "description": "Cut v1.0 and tag it",
+  "dueDate": "2026-06-01T17:00:00Z"
+}
+
+###
+@createdId = {{create.response.body.$.id}}
+
+### List (no filter, default page)
+GET {{host}}/tasks
+
+### List with status + paging
+GET {{host}}/tasks?status=Todo&page=1&pageSize=10
+
+### Get by id
+GET {{host}}/tasks/{{createdId}}
+
+### Update — move to InProgress
+PUT {{host}}/tasks/{{createdId}}
+Content-Type: {{contentType}}
+
+{
+  "title": "Ship the release",
+  "description": "Cut v1.0, tag, and write release notes",
+  "status": "InProgress",
+  "dueDate": "2026-06-01T17:00:00Z"
+}
+
+### Mark Done
+PUT {{host}}/tasks/{{createdId}}
+Content-Type: {{contentType}}
+
+{
+  "title": "Ship the release",
+  "description": "Done",
+  "status": "Done",
+  "dueDate": null
+}
+
+### Delete
+DELETE {{host}}/tasks/{{createdId}}
+
+### --- Sad paths ---
+
+### 400 — blank title
+POST {{host}}/tasks
+Content-Type: {{contentType}}
+
+{
+  "title": "   ",
+  "description": "should fail"
+}
+
+### 400 — title too long (>100 chars)
+POST {{host}}/tasks
+Content-Type: {{contentType}}
+
+{
+  "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+}
+
+### 404 — unknown id
+GET {{host}}/tasks/00000000-0000-0000-0000-000000000000
+
+### 404 — update unknown id
+PUT {{host}}/tasks/00000000-0000-0000-0000-000000000000
+Content-Type: {{contentType}}
+
+{
+  "title": "x",
+  "description": null,
+  "status": "Todo",
+  "dueDate": null
+}
+
+### 400 — invalid status enum
+PUT {{host}}/tasks/{{createdId}}
+Content-Type: {{contentType}}
+
+{
+  "title": "x",
+  "description": null,
+  "status": "Bogus",
+  "dueDate": null
+}

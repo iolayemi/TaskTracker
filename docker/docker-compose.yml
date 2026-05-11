@@ -1,0 +1,18 @@
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: tasktracker-api:latest
+    container_name: tasktracker-api
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__Default: "Data Source=/data/tasktracker.db"
+    volumes:
+      - tasktracker-data:/data
+    restart: unless-stopped
+
+volumes:
+  tasktracker-data:

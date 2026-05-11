@@ -1,0 +1,104 @@
+# =========================
+# .NET / MSBuild build output
+# =========================
+[Dd]ebug/
+[Rr]elease/
+[Rr]ef/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+*.nupkg
+*.snupkg
+
+# =========================
+# Visual Studio
+# =========================
+.vs/
+*.user
+*.suo
+*.sln.docstates
+*.userprefs
+*.userosscache
+[Pp]ublish/
+*.pubxml
+*.azurePubxml
+*.Publish.xml
+*.publishsettings
+*.vspscc
+*.vssscc
+.builds
+
+# =========================
+# Test results & coverage
+# =========================
+[Tt]est[Rr]esult*/
+TestResults/
+coverage-html/
+coverage-report/
+*.coverage
+*.coveragexml
+*.trx
+
+# =========================
+# NuGet
+# =========================
+packages/
+!packages/repositories.config
+*.nuget.props
+*.nuget.targets
+project.lock.json
+project.fragment.lock.json
+
+# =========================
+# Rider / ReSharper
+# =========================
+.idea/
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# =========================
+# AI / local tooling
+# =========================
+.claude/
+
+# =========================
+# HTTP client environment files (may contain secrets)
+# =========================
+*.env.json
+http-client.env.json
+http-client.private.env.json
+
+# =========================
+# Docker
+# =========================
+.dockerignore.local
+
+# =========================
+# Windows detritus
+# =========================
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# =========================
+# macOS
+# =========================
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# =========================
+# Misc
+# =========================
+*.log
+*.tmp
+*.cache
+*~
+~$*
